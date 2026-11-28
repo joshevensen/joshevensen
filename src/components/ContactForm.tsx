@@ -47,7 +47,7 @@ const ContactForm: React.FC = () => {
 
   return (
     <form
-      className="grow p-4 space-y-4 md:space-y-6 md:p-6 lg:py-8 lg:px-10 rounded-md md:rounded-2xl bg-blue-dark text-background"
+      className="grow p-4 space-y-4 md:space-y-6 md:p-6 lg:py-8 lg:px-10 rounded-2xl border-t-[6px] border-yellow bg-brown text-cream"
       onSubmit={handleSubmit(onSubmit)}
     >
       <LibInput
@@ -85,7 +85,13 @@ const ContactForm: React.FC = () => {
       />
 
       <div className="flex flex-wrap items-center justify-center md:justify-start md:flex-row-reverse">
-        <LibButton type="submit" isLarge={true} disabled={isButtonDisabled}>
+        <LibButton
+          type="submit"
+          isLarge={true}
+          isAccent={true}
+          isRounded={true}
+          disabled={isButtonDisabled}
+        >
           Send Message
         </LibButton>
 

@@ -1,12 +1,18 @@
+import { GroupColor, groupColorClasses } from "@/helpers/groupColor.helper";
 import Image from "next/image";
-import BadgeLink from "./BadgeLink";
+
+type projectLink = {
+  label: string;
+  href: string;
+};
 
 type props = {
   children: any;
   name: string;
   icon?: string;
   label: string;
-  link: string;
+  links: projectLink[];
+  color: GroupColor;
   isCompact?: boolean;
 };
 
@@ -15,11 +21,14 @@ const ProjectItem: React.FC<props> = ({
   name,
   icon,
   label,
-  link,
+  links,
+  color,
   isCompact = false,
 }) => {
+  const colorClasses = groupColorClasses[color];
+
   return (
-    <div className="flex flex-col max-w-xl mx-auto w-full">
+    <div className="flex flex-col gap-4 w-full min-w-0">
       <div className="flex items-center">
         {icon && (
           <div className={`${isCompact ? "w-10 h-10" : "w-12 h-12"} mr-4`}>
@@ -39,13 +48,21 @@ const ProjectItem: React.FC<props> = ({
         </div>
       </div>
 
-      <div className="prose">
-        <div>{children}</div>
+      <div className="flex flex-wrap gap-2">
+        {links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${colorClasses.solid} ${colorClasses.hover}`}
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
 
-      <div className="mt-auto">
-        <BadgeLink href={`https://${link}`}>{link}</BadgeLink>
-      </div>
+      <div className="prose">{children}</div>
     </div>
   );
 };
