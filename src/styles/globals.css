@@ -1,6 +1,18 @@
 @tailwind base;
 @tailwind components;
 
+/* Top half matches the hero, bottom half matches the footer, so overscroll
+   past either end of the page shows the right color. */
+html {
+  background-color: theme("colors.background.DEFAULT");
+  background-image: linear-gradient(
+    to bottom,
+    theme("colors.brown.DEFAULT") 50%,
+    theme("colors.background.DEFAULT") 50%
+  );
+  background-attachment: fixed;
+}
+
 #__next {
   @apply h-full;
 }
