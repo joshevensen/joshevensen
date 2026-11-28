@@ -5,6 +5,7 @@ import Head from "next/head";
 import LibDivider from "@/library/Divider";
 import ContactForm from "@/components/ContactForm";
 import BadgeLink from "@/components/BadgeLink";
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 
 const GroupHeading: React.FC<{ children: string }> = ({ children }) => (
   <h2 className="mb-8 text-sm font-bold uppercase tracking-widest text-text-light max-w-xl mx-auto lg:max-w-none">
@@ -109,10 +110,9 @@ const HomePage: React.FC = () => {
 
         <GroupHeading>Side projects</GroupHeading>
 
-        <div className="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-16">
+        <div className="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-16">
           <ProjectItem
             name="Donna"
-            icon="/images/projects/donna/donna-icon.png"
             label="Personal AI"
             link="github.com/joshevensen/donna"
             isCompact={true}
@@ -159,11 +159,17 @@ const HomePage: React.FC = () => {
             </p>
 
             <div className="flex space-x-6">
-              <BadgeLink href="https://github.com/joshevensen">
+              <BadgeLink
+                href="https://github.com/joshevensen"
+                icon={<IconBrandGithub className="h-4 w-4 mr-1" />}
+              >
                 Github
               </BadgeLink>
 
-              <BadgeLink href="https://www.linkedin.com/in/josh-evensen/">
+              <BadgeLink
+                href="https://www.linkedin.com/in/josh-evensen/"
+                icon={<IconBrandLinkedin className="h-4 w-4 mr-1" />}
+              >
                 LinkedIn
               </BadgeLink>
             </div>

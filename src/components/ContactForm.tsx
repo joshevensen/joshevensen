@@ -9,7 +9,6 @@ const ContactForm: React.FC = () => {
   const defaultValues: IContactData = {
     name: "",
     email: "",
-    hire: false,
     message: "",
   };
 
