@@ -6,6 +6,7 @@ type props = {
   type?: "button" | "submit";
   iconLeft?: any;
   isSecondary?: boolean;
+  isAccent?: boolean;
   isOutlined?: boolean;
   isIconOnly?: boolean;
   isSmall?: boolean;
@@ -22,6 +23,7 @@ const LibButton: React.FC<props> = ({
   type = "button",
   iconLeft,
   isSecondary = false,
+  isAccent = false,
   isOutlined = false,
   isIconOnly = false,
   isSmall = false,
@@ -79,6 +81,24 @@ const LibButton: React.FC<props> = ({
     };
   }
 
+  if (isAccent) {
+    border = {
+      color: "border-yellow",
+      hover: "hover:border-yellow-dark",
+      disabled: "disabled:border-yellow-light",
+    };
+    background = {
+      color: "bg-yellow",
+      hover: "hover:bg-yellow-dark",
+      disabled: "disabled:bg-yellow-light",
+    };
+    text = {
+      color: "text-yellow",
+      hover: "hover:text-yellow-dark",
+      disabled: "disabled:text-yellow-light",
+    };
+  }
+
   let classes = `flex items-center border-2 ${border.color} ${border.hover} ${border.disabled} font-bold uppercase tracking-wide disabled:cursor-not-allowed`;
 
   if (isIconOnly) {
@@ -86,7 +106,9 @@ const LibButton: React.FC<props> = ({
   } else if (isOutlined) {
     classes += ` bg-transparent ${background.hover} ${text.color} hover:text-white ${text.disabled}`;
   } else {
-    classes += ` ${background.color} ${background.hover} ${background.disabled} text-white`;
+    classes += ` ${background.color} ${background.hover} ${background.disabled} ${
+      isAccent ? "text-brown" : "text-white"
+    }`;
   }
 
   if (isIconOnly) {

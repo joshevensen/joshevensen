@@ -6,22 +6,22 @@ type props = {
 
 const JoshAvatar: React.FC<props> = ({ isLarge }) => {
   let imageSize = 40;
-  let divClass = "w-10 h-10";
+  let divClass = "w-10 h-10 border-2";
 
   if (isLarge) {
-    imageSize = 64;
-    divClass = "w-16 h-16";
+    imageSize = 192;
+    divClass = "w-28 h-28 md:w-48 md:h-48 border-4 md:border-[5px]";
   }
 
   return (
-    <div
-      className={`${divClass} rounded-full overflow-hidden border-2 border-background`}
-    >
+    <div className={`${divClass} rounded-full overflow-hidden border-cream`}>
       <Image
         src="/images/joshevensen.jpeg"
         alt="Josh Evensen"
         width={imageSize}
         height={imageSize}
+        className="w-full h-full object-cover"
+        priority={isLarge}
       />
     </div>
   );

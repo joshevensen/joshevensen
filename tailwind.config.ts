@@ -3,35 +3,41 @@ const colors = require("tailwindcss/colors");
 
 export const palette = {
   blue: {
-    light: "#36a2d1",
-    DEFAULT: "#095ea0",
-    dark: "#3a495d",
+    light: "#6585a0",
+    DEFAULT: "#3f6178",
+    dark: "#2f4a5c",
   },
   green: {
-    light: "#61eeac",
-    DEFAULT: "#1B9C85",
-    dark: "#0c5245",
+    light: "#8fb391",
+    DEFAULT: "#5a7f5c",
+    dark: "#456347",
   },
   yellow: {
-    light: "#f8d15d",
-    DEFAULT: "#edb202",
-    dark: "#d6a308",
+    light: "#d9ae5c",
+    DEFAULT: "#c9922e",
+    dark: "#a87822",
   },
   orange: {
-    light: "#ed8345",
-    DEFAULT: "#E55807",
-    dark: "#bb5210",
+    light: "#c97a50",
+    DEFAULT: "#b85a2b",
+    dark: "#964721",
+  },
+  brown: {
+    DEFAULT: "#3b302a",
+  },
+  cream: {
+    DEFAULT: "#e8dccb",
   },
   beige: {
-    100: "#f4f0e5",
-    200: "#dcd8ce",
-    300: "#c3c0b7",
-    400: "#aba8a0",
-    500: "#929089",
-    600: "#7a7873",
-    700: "#62605c",
-    800: "#494845",
-    900: "#31302e",
+    100: "#e9dfd2",
+    200: "#ded2c2",
+    300: "#c6b6a3",
+    400: "#a89886",
+    500: "#8a7a6b",
+    600: "#6e5f52",
+    700: "#574a3f",
+    800: "#43372e",
+    900: "#2e251f",
   },
 };
 
@@ -42,6 +48,7 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/layout/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/library/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/helpers/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
@@ -54,19 +61,22 @@ const config: Config = {
     },
     colors: {
       transparent: "transparent",
-      black: "#181817",
-      white: "#fcfbf7",
+      black: "#1e1814",
+      white: "#f8f3ec",
 
       blue: palette.blue,
       green: palette.green,
       yellow: palette.yellow,
       orange: palette.orange,
+      brown: palette.brown,
+      cream: palette.cream,
       red: "#B22727",
 
       beige: palette.beige,
 
       background: {
         DEFAULT: palette.beige[100],
+        alt: palette.beige[200],
         dark: palette.beige[200],
       },
       border: palette.beige[300],
@@ -77,11 +87,11 @@ const config: Config = {
       },
       link: {
         DEFAULT: palette.orange["DEFAULT"],
-        hover: palette.yellow["DEFAULT"],
+        hover: palette.orange["dark"],
       },
       button: {
         DEFAULT: palette.orange["DEFAULT"],
-        hover: palette.yellow["DEFAULT"],
+        hover: palette.orange["dark"],
       },
     },
     extend: {
